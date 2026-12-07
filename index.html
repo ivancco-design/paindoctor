@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>PainDoctor · Identidade visual</title>
+<meta name="description" content="Apresentação da identidade visual da PainDoctor.">
+<meta name="robots" content="noindex, nofollow">
+<meta name="theme-color" content="#14151F">
+<meta property="og:title" content="PainDoctor · Identidade visual">
+<meta property="og:image" content="hd/p09-m.jpg">
+<link rel="icon" href="icone.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#10527D;--ink:#14151F;--cyan:#00ADEF;--blue:#176FBE;--paper:#F3F6F9;--ease:cubic-bezier(.2,.7,.1,1)}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:300 clamp(15px,1.1vw,18px)/1.75 Montserrat,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--paper);overflow-x:hidden}
+body.lock{overflow:hidden}
+img{display:block;max-width:100%}
+a{color:inherit}
+.serif{font-family:Montserrat,Helvetica,Arial,sans-serif;font-weight:300;letter-spacing:-.02em}
+.cap{font-size:.68rem;letter-spacing:.32em;text-transform:uppercase;font-weight:400}
+section{position:relative}
+.wrap{width:min(1120px,88vw);margin:0 auto}
+.gradbg{background:linear-gradient(200deg,#10527D 0%,#14151F 78%)}
+[data-r]{opacity:0;transform:translateY(34px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease);transition-delay:var(--d,0ms)}
+[data-r].in{opacity:1;transform:none}
+.shot[data-r]{transform:translateY(60px) scale(.97)}
+.shot[data-r].in{transform:none}
+/* gate */
+#gate{position:fixed;inset:0;z-index:100;color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:24px;transition:opacity 1.4s var(--ease),visibility 1.4s,transform 1.4s var(--ease)}
+#gate.out{opacity:0;visibility:hidden;transform:scale(1.04)}
+.gate-sym{width:min(170px,40vw);height:auto;margin-bottom:34px;overflow:visible}
+.sym .gl,.sym .gc{fill:none;stroke:rgba(0,173,239,.55);stroke-width:.35;stroke-dasharray:1.5 .9}
+.gate-sym .grid{animation:gridin 3.2s .9s ease both}
+.gate-sym .hp,.gate-sym .hd{transform-box:view-box;transform-origin:496.046px 297.84px}
+.gate-sym .hp{animation:pin 1.3s .15s var(--ease) both}
+.gate-sym .hd{animation:din 1.8s .55s var(--ease) both}
+@keyframes pin{from{opacity:0;transform:translate(-14px,6px)}to{opacity:1;transform:none}}
+@keyframes din{from{opacity:0;transform:rotate(-180deg)}30%{opacity:1}to{opacity:1;transform:none}}
+@keyframes gridin{0%{opacity:0}40%{opacity:1}100%{opacity:.4}}
+#gate .cap{opacity:.75;animation:fade 1.4s 1.2s both}
+#gate h1{font-size:clamp(38px,6.4vw,84px);line-height:1.05;margin:14px 0 6px;animation:fade 1.4s 1.5s both}
+#gate .yr{opacity:.7;animation:fade 1.4s 1.7s both}
+.btn{margin-top:42px;appearance:none;border:1px solid rgba(255,255,255,.6);background:transparent;color:#fff;font:400 .7rem/1 Montserrat;letter-spacing:.3em;text-transform:uppercase;padding:20px 34px;border-radius:99px;cursor:pointer;transition:.5s var(--ease);animation:fade 1.4s 2s both}
+.btn:hover{background:var(--cyan);border-color:var(--cyan)}
+.skip{margin-top:20px;font-size:.68rem;letter-spacing:.22em;text-transform:uppercase;opacity:.6;text-decoration:none;animation:fade 1.4s 2.3s both}
+.skip:hover{opacity:1}
+.note{margin-top:10px;font-size:.76rem;opacity:.6;animation:fade 1.4s 2s both}
+@keyframes fade{from{opacity:0;transform:translateY(14px)}to{opacity:var(--o,1);transform:none}}
+#snd{position:fixed;right:22px;bottom:22px;z-index:90;width:48px;height:48px;border-radius:50%;border:1px solid rgba(16,82,125,.45);background:rgba(243,246,249,.85);backdrop-filter:blur(8px);display:flex;gap:3px;align-items:center;justify-content:center;cursor:pointer;opacity:0;pointer-events:none;transition:.6s}
+#snd.on{opacity:1;pointer-events:auto}
+#snd i{width:2px;height:14px;background:var(--navy);transform-origin:center;animation:eq 1s ease-in-out infinite}
+#snd i:nth-child(2){animation-delay:.2s}#snd i:nth-child(3){animation-delay:.4s}#snd i:nth-child(4){animation-delay:.1s}
+#snd.mute i{animation:none;transform:scaleY(.2)}
+@keyframes eq{0%,100%{transform:scaleY(.25)}50%{transform:scaleY(1)}}
+#bar{position:fixed;left:0;top:0;height:2px;width:0;background:linear-gradient(90deg,var(--cyan),var(--blue));z-index:80}
+/* hero */
+.hero{min-height:100svh;color:#fff;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,5vw,64px)}
+.hero h2{font-size:clamp(44px,8.4vw,128px);line-height:.98;max-width:12ch}
+.hero .row{display:flex;justify-content:space-between;align-items:flex-end;gap:20px}
+.hint{display:flex;align-items:center;gap:14px;font-size:.68rem;letter-spacing:.3em;text-transform:uppercase;opacity:.7}
+.hint:after{content:"";width:1px;height:46px;background:currentColor;animation:drop 2s ease-in-out infinite;transform-origin:top}
+@keyframes drop{0%{transform:scaleY(0)}50%{transform:scaleY(1)}100%{transform:scaleY(1);opacity:0}}
+.top{display:flex;justify-content:space-between;align-items:flex-start;gap:20px}
+.ilogo{width:clamp(130px,15vw,210px);height:auto;margin:-10px -10px 0 0}
+.welcome{padding:clamp(90px,14vw,200px) 0;background:var(--paper)}
+.welcome h2{font-size:clamp(40px,6.6vw,96px);line-height:1.05;margin-bottom:34px}
+.welcome p{max-width:46ch;opacity:.85}
+.dark{background:#000;color:#fff}
+.say{min-height:70svh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:80px 6vw}
+.say p{font-size:clamp(28px,4.2vw,60px);line-height:1.25;max-width:22ch}
+.say small{margin-top:40px;opacity:.6}
+/* build */
+.build{height:420svh;color:#fff}
+.stick{position:sticky;top:0;height:100svh;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:4vw;padding:0 6vw}
+.build-sym{width:min(560px,88%);height:auto;margin:auto;overflow:visible}
+.build-sym .gl{stroke-dasharray:var(--len) var(--len);stroke-dashoffset:calc(var(--len) * (1 - var(--g,0)))}
+.build-sym .gc{stroke-dasharray:540 540;stroke-dashoffset:calc(540 * (1 - var(--c,0)))}
+.steps{position:relative;height:270px}
+.steps>div{position:absolute;inset:0;opacity:0;transform:translateY(20px);transition:.9s var(--ease)}
+.steps>div.on{opacity:1;transform:none}
+.steps h3{font-size:clamp(36px,4.6vw,66px);line-height:1.05;margin:12px 0 18px}
+.steps p{max-width:34ch;opacity:.85}
+.dots{display:flex;gap:10px;margin-top:30px}.dots i{width:28px;height:1px;background:rgba(255,255,255,.3);transition:.6s}.dots i.on{background:var(--cyan);width:56px}
+/* texto */
+.text{padding:clamp(80px,12vw,180px) 0}
+.text .grid2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,110px)}
+.text h3{font-size:clamp(32px,3.6vw,54px);line-height:1.1;margin-bottom:22px}
+.text p+p{margin-top:1.1em}
+.text .col>*+h3{margin-top:2em}
+.quote{border-left:1px solid rgba(16,82,125,.35);padding-left:clamp(20px,3vw,44px)}
+.quote h3{color:var(--navy)}
+.big{font-size:clamp(36px,5.6vw,82px);line-height:1.1;margin:8vw 0 0;max-width:20ch;background:linear-gradient(90deg,var(--cyan),var(--blue));-webkit-background-clip:text;background-clip:text;color:transparent;padding-bottom:.1em}
+/* cores */
+.cores{padding:clamp(80px,12vw,180px) 0;background:#fff}
+.cores h2,.tipo h2,.attr h2{font-size:clamp(42px,6vw,90px);line-height:1;margin:14px 0 26px}
+.swatches{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:56px}
+.sw .chip{height:min(46vw,400px);border-radius:26px;background:var(--c);display:flex;align-items:flex-end;padding:26px;color:#fff;transition:transform .8s var(--ease)}
+.sw:hover .chip{transform:translateY(-8px)}
+.sw .chip b{font:500 .72rem Montserrat;letter-spacing:.36em}
+.sw p{font-size:.74rem;line-height:1.7;margin-top:14px;opacity:.85}
+.sw strong{display:block;letter-spacing:.14em;text-transform:uppercase;font-weight:500;margin-bottom:4px}
+.sw em{display:block;margin-top:8px;font-style:normal;opacity:.7}
+.cores .intro{display:grid;grid-template-columns:1fr 1fr;gap:6vw}
+/* tipo */
+.tipo{padding:clamp(80px,12vw,180px) 0;background:var(--paper)}
+.tipo .spec{font:500 clamp(70px,16vw,240px)/1 Montserrat;letter-spacing:-.01em;color:var(--navy);margin:5vw 0 0;white-space:nowrap}
+.weights{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:30px;color:var(--navy);font-size:clamp(18px,1.8vw,26px)}
+.alpha{margin-top:30px;letter-spacing:.12em;font-weight:400;line-height:1.9;word-break:break-all}
+.tipo .cols{display:grid;grid-template-columns:1fr 1fr;gap:6vw;margin-top:50px}
+/* attr */
+.attr{padding:clamp(80px,12vw,180px) 0;color:#fff;text-align:center}
+.attr ul{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:16px;max-width:900px;margin:56px auto 0}
+.attr li{font:300 clamp(18px,2.2vw,30px) Montserrat,sans-serif;padding:16px 40px;border:1px solid rgba(255,255,255,.4);border-radius:99px;transition:.5s var(--ease)}
+.attr li:hover{background:var(--cyan);border-color:var(--cyan)}
+/* photos */
+.full{background:#fff}
+.full img{width:min(1500px,100%);height:auto;margin:0 auto}
+.shots{padding:clamp(60px,8vw,120px) 0;background:#fff}
+.shots .wrap{margin-bottom:30px}
+.shots h2{font-size:clamp(42px,6vw,90px);line-height:1;margin:14px 0 40px}
+.shot{margin:0 auto clamp(14px,2vw,28px);width:min(1500px,100%)}
+.frame img{width:100%;height:auto}
+figcaption{padding:0 4vw;display:flex;gap:18px;align-items:baseline;margin-top:14px;font-size:.7rem;letter-spacing:.24em;text-transform:uppercase;opacity:.65}
+figcaption span{font:300 1.1rem Montserrat,sans-serif;letter-spacing:0}
+/* fim */
+.end{min-height:100svh;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(28px,5vw,64px);background:#000;color:#fff}
+.end h2{font-size:clamp(36px,6vw,88px);line-height:1.1;margin-top:8vh;max-width:18ch}
+.end .row{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;font-size:.76rem;letter-spacing:.2em;text-transform:uppercase;opacity:.8}
+@media(max-width:800px){
+ .stick{grid-template-columns:1fr;align-content:center;gap:0;padding:0 7vw}.build-sym{width:70%;max-height:36svh}.steps{height:240px}
+ .text .grid2,.cores .intro,.tipo .cols{grid-template-columns:1fr}
+ .swatches{grid-template-columns:1fr}.sw .chip{height:44vw}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}[data-r]{opacity:1;transform:none}}
+</style>
+</head>
+<body class="lock">
+<div id="bar"></div>
+
+<div id="gate" class="gradbg">
+  <div class="cap">Identidade visual · 2026</div>
+  <h1 class="serif">PainDoctor</h1>
+  <div class="yr cap" style="font-size:.64rem">Com trilha sonora</div>
+  <button class="btn" id="start">Iniciar a apresentação</button>
+  <a class="skip" href="#conceito" id="skip">Pular a abertura</a>
+  <p class="note">Ative o som do aparelho para uma melhor experiência.</p>
+</div>
+
+<button id="snd" aria-label="Ligar ou desligar a trilha sonora"><i></i><i></i><i></i><i></i></button>
+
+<section class="hero gradbg" id="abertura">
+  <div class="top"><div class="cap">Projeto de identidade visual</div><img class="ilogo" src="logo-ivancco.png" alt="Ivancco Design"></div>
+  <h2 class="serif" data-r>PainDoctor</h2>
+  <div class="row"><div class="cap">Ivancco Design</div><div class="hint">Role para continuar</div></div>
+</section>
+
+<section class="welcome" id="ola">
+  <div class="wrap">
+    <h2 class="serif" data-r>Olá Dr. Luciano.</h2>
+    <p data-r style="--d:150ms">Seja bem-vindo à apresentação da sua nova marca. Aqui você vai ver como o logotipo foi construído, do rascunho à vetorização, até as simulações realistas que mostram como ele se comporta nas mais variadas situações.</p>
+  </div>
+</section>
+
+<section class="build gradbg" id="conceito">
+  <div class="stick">
+    <svg class="sym build-sym" viewBox="348.0 174.8 296.0 246.0" xmlns="http://www.w3.org/2000/svg" aria-hidden="true"><defs><linearGradient id="gA2" gradientUnits="userSpaceOnUse" x1="512.98" y1="233.90" x2="435.01" y2="337.55"><stop offset="0" stop-color="#00ADEF"/><stop offset="1" stop-color="#176FBE"/></linearGradient><linearGradient id="gB2" gradientUnits="userSpaceOnUse" x1="557.0" y1="258.28" x2="479.19" y2="361.88"><stop offset="0" stop-color="#00ADEF"/><stop offset="1" stop-color="#176FBE"/></linearGradient></defs><g class="grid"><line class="gl" x1="525.69" y1="412.84" x2="525.69" y2="182.84"/><line class="gl" x1="636.05" y1="293.91" x2="443.67" y2="182.84"/><line class="gl" x1="356.05" y1="293.92" x2="548.45" y2="182.84"/><line class="gl" x1="422.79" y1="412.84" x2="422.79" y2="182.84"/><line class="gl" x1="549.46" y1="412.84" x2="356.05" y2="301.17"/><line class="gl" x1="452.65" y1="412.84" x2="452.65" y2="182.84"/><line class="gl" x1="585.88" y1="412.84" x2="356.05" y2="280.14"/><line class="gl" x1="440.67" y1="412.84" x2="440.67" y2="182.84"/><line class="gl" x1="356.05" y1="365.87" x2="636.05" y2="204.21"/><line class="gl" x1="356.05" y1="314.95" x2="584.86" y2="182.84"/><line class="gl" x1="636.05" y1="315.00" x2="407.14" y2="182.84"/><line class="gl" x1="507.37" y1="412.84" x2="507.37" y2="182.84"/><line class="gl" x1="356.05" y1="344.78" x2="636.05" y2="183.12"/><line class="gl" x1="466.40" y1="412.84" x2="466.40" y2="182.84"/><line class="gl" x1="443.64" y1="412.84" x2="636.05" y2="301.76"/><line class="gl" x1="569.30" y1="412.84" x2="569.30" y2="182.84"/><line class="gl" x1="539.84" y1="412.84" x2="539.84" y2="182.84"/><line class="gl" x1="551.42" y1="412.84" x2="551.42" y2="182.84"/><line class="gl" x1="356.05" y1="391.47" x2="636.05" y2="229.81"/><line class="gl" x1="407.23" y1="412.84" x2="636.05" y2="280.73"/><line class="gl" x1="484.72" y1="412.84" x2="484.72" y2="182.84"/><line class="gl" x1="356.05" y1="412.56" x2="636.05" y2="250.90"/><line class="gl" x1="496.05" y1="412.84" x2="496.05" y2="182.84"/><line class="gl" x1="356.05" y1="378.67" x2="636.05" y2="217.01"/><line class="gl" x1="636.05" y1="378.67" x2="356.05" y2="217.01"/><circle class="gc" cx="496.05" cy="297.84" r="84.9"/><circle class="gc" cx="496.05" cy="297.84" r="73.4"/><circle class="gc" cx="496.05" cy="297.84" r="29.65"/></g><path id="bp" fill="url(#gA2)" fill-rule="evenodd" d="M525.69 258.36L525.69 235.45C525.69 231.94 523.69 228.75 520.53 227.21L520.40 227.14L500.61 215.72C497.60 213.98 493.85 214.09 490.96 216.02L490.84 216.10L427.85 252.46C425.05 254.08 423.31 257.03 423.27 260.26L422.30 334.07C422.26 337.50 424.14 340.63 427.16 342.23L427.23 342.27L437.86 348.41L452.68 356.95L452.62 335.88L440.59 328.97L440.75 316.97L521.11 270.56C523.94 268.93 525.66 265.92 525.66 262.66L525.67 258.36ZZM441.03 295.71L441.42 265.65L496.00 234.14L507.37 240.70L507.37 257.41Z"/><path id="bd" fill="url(#gB2)" fill-rule="evenodd" d="M466.40 337.32L466.40 360.23C466.40 363.74 468.40 366.94 471.56 368.47L471.70 368.54L491.48 379.96C494.49 381.70 498.24 381.59 501.13 379.66L501.25 379.58L564.24 343.22C567.04 341.60 568.78 338.65 568.82 335.42L569.79 261.61C569.83 258.18 567.95 255.05 564.93 253.45L564.86 253.41L554.24 247.28L539.81 238.96L539.87 260.03L551.50 266.71L551.34 278.71L470.98 325.12C468.15 326.75 466.43 329.76 466.43 333.02L466.43 337.32ZZM551.06 299.97L550.67 330.03L496.09 361.54L484.72 354.98L484.72 338.27Z"/></svg>
+    <div>
+      <div class="steps">
+        <div class="on"><div class="cap">01 · Hexágono</div><h3 class="serif">Tudo começa numa malha.</h3><p>Um hexágono, eixos a 30° e 90° e círculos concêntricos definem cada corte do símbolo.</p></div>
+        <div><div class="cap">02 · A letra P</div><h3 class="serif">A metade da esquerda.</h3><p>Uma haste firme e um bojo que fecha o topo do hexágono. Ali está o P, de Pain.</p></div>
+        <div><div class="cap">03 · A letra d</div><h3 class="serif">A mesma forma, girada.</h3><p>Girando 180° em torno do centro, a mesma peça vira um d minúsculo, de Doctor.</p></div>
+        <div><div class="cap">04 · Ambigrama</div><h3 class="serif">Duas partes, um só movimento.</h3><p>Girado 180°, o símbolo continua o mesmo. Separadas, as metades têm a sua força. Unidas, formam a PainDoctor.</p></div>
+      </div>
+      <div class="dots"><i class="on"></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</section>
+
+<section class="text" id="historia">
+  <div class="wrap">
+    <div class="grid2">
+      <div class="col">
+        <div class="cap" data-r>O logotipo</div>
+        <h3 class="serif" data-r>Um símbolo, dois sócios.</h3>
+        <p data-r>Criei um ícone minimalista baseado em um hexágono, forma que remete à precisão, à tecnologia e às estruturas da ciência. Ele é dividido em duas partes: à esquerda a letra P, à direita a letra d. Pain e Doctor.</p>
+        <p data-r>O ícone é um ambigrama: girado 180°, continua exatamente o mesmo, porque o P se transforma no d e o d se transforma no P. As duas metades giram em torno do mesmo centro e se encaixam sem se tocar, criando um símbolo em movimento.</p>
+        <p data-r>Separadas, cada uma tem a sua força. Unidas, formam um todo sólido, assim como a parceria entre os sócios. O resultado é um ícone moderno, sério e atemporal.</p>
+      </div>
+      <div class="col quote">
+        <div class="cap" data-r>PainDoctor</div>
+        <h3 class="serif" data-r>Software médico que nasce dentro do consultório.</h3>
+      </div>
+    </div>
+    <p class="big serif" data-r>Duas partes, um só movimento.</p>
+  </div>
+</section>
+
+<section class="cores" id="cores">
+  <div class="wrap">
+    <div class="intro">
+      <div><div class="cap" data-r>Paleta de cores</div><h2 class="serif" data-r>Confiança e tecnologia.</h2></div>
+      <div data-r style="--d:120ms">
+        <p>O <strong style="font-weight:500">azul escuro</strong> do logotipo traz seriedade, confiança e a solidez que a medicina exige.</p><br>
+        <p>O <strong style="font-weight:500">cyan</strong> é a cor da tecnologia, luminosa e precisa.</p><br>
+        <p>O <strong style="font-weight:500">gradiente</strong> une as duas e dá ao símbolo a sensação de movimento.</p>
+      </div>
+    </div>
+    <div class="swatches">
+      <div class="sw" data-r style="--c:#10527D"><div class="chip"><b>AZUL ESCURO</b></div><p><strong>Azul escuro</strong>HEX #10527D<br>RGB 16 82 125<br>CMYK 99 45 16 32<br><em>Cor do logotipo e dos textos.</em></p></div>
+      <div class="sw" data-r style="--c:#00ADEF;--d:90ms"><div class="chip"><b>CYAN</b></div><p><strong>Cyan</strong>HEX #00ADEF<br>RGB 0 173 239<br>CMYK 100 0 0 0<br><em>Tecnologia, destaques e ícones.</em></p></div>
+      <div class="sw" data-r style="--c:linear-gradient(135deg,#00ADEF,#176FBE);--d:180ms"><div class="chip"><b>GRADIENTE</b></div><p><strong>Gradiente</strong>HEX #00ADEF › #176FBE<br>RGB 0 173 239 › 23 111 190<br>CMYK 100 0 0 0 › 100 49 2 0<br><em>Cor do símbolo.</em></p></div>
+    </div>
+  </div>
+</section>
+
+<section class="tipo" id="tipografia">
+  <div class="wrap">
+    <div class="cap" data-r>Tipografia</div>
+    <h2 class="serif" data-r>Família Gotham.</h2>
+    <div class="spec" data-r style="text-align:center">Gotham</div>
+    <div class="weights" data-r style="justify-content:center"><span style="font-weight:300">Light</span><span style="font-weight:400">Book</span><span style="font-weight:500">Medium</span><span style="font-weight:700">Bold</span></div>
+    <p class="alpha" style="text-align:center" data-r>ABCDEFGHIJKLMNOPQRSTUVWXYZ<br>abcdefghijklmnopqrstuvwxyz<br>0123456789 !?@&amp;%</p>
+    <div class="cols">
+      <p data-r>Uma família geométrica, de desenho limpo e proporções largas, que conversa com os ângulos e a precisão do símbolo.</p>
+      <p data-r style="--d:120ms">A leitura é clara em qualquer tamanho, da interface do aplicativo à sinalização do consultório. Firme como a medicina, moderna como a tecnologia.</p>
+    </div>
+  </div>
+</section>
+
+<section class="attr gradbg" id="atributos">
+  <div class="wrap">
+    <div class="cap" data-r>Atributos da marca</div>
+    <h2 class="serif" data-r>O que a marca transmite.</h2>
+    <ul><li data-r style="--d:0ms">Séria</li><li data-r style="--d:90ms">Moderna</li><li data-r style="--d:180ms">Minimalista</li><li data-r style="--d:270ms">Unida</li><li data-r style="--d:360ms">Movimento</li><li data-r style="--d:450ms">Atemporal</li></ul>
+  </div>
+</section>
+
+<section class="full" aria-hidden="true"><img decoding="async" src="hd/p06-m.jpg" srcset="hd/p06-m.jpg 2756w, hd/p06.jpg 5512w" sizes="(max-width:700px) 100vw, min(1500px, 100vw)" alt=""></section>
+
+<section class="dark say" id="agora"><p class="serif" data-r>A partir de agora quem fala com você é a sua marca.</p><small class="cap" data-r style="--d:200ms">Analise com calma e aproveite</small></section>
+
+<section class="shots" id="marca">
+  <div class="wrap"><div class="cap" data-r>O logotipo</div><h2 class="serif" data-r>O símbolo e suas versões.</h2></div>
+<figure class="shot" data-r><div class="frame"><img loading="lazy" decoding="async" src="hd/p08-m.jpg" srcset="hd/p08-m.jpg 2756w, hd/p08.jpg 5512w" sizes="(max-width:700px) 100vw, min(1500px, 100vw)" alt="Versão principal horizontal"></div><figcaption><span>01</span>Versão principal horizontal</figcaption></figure>
+<figure class="shot" data-r><div class="frame"><img loading="lazy" decoding="async" src="hd/p09-m.jpg" srcset="hd/p09-m.jpg 2756w, hd/p09.jpg 5512w" sizes="(max-width:700px) 100vw, min(1500px, 100vw)" alt="Horizontal sobre azul escuro"></div><figcaption><span>02</span>Horizontal sobre azul escuro</figcaption></figure>
+<figure class="shot" data-r><div class="frame"><img loading="lazy" decoding="async" src="hd/p10-m.jpg" srcset="hd/p10-m.jpg 2756w, hd/p10.jpg 5512w" sizes="(max-width:700px) 100vw, min(1500px, 100vw)" alt="Horizontal sobre cyan"></div><figcaption><span>03</span>Horizontal sobre cyan</figcaption></figure>
+<figure class="shot" data-r><div class="frame"><img loading="lazy" decoding="async" src="hd/p11-m.jpg" srcset="hd/p11-m.jpg 2756w, hd/p11.jpg 5512w" sizes="(max-width:700px) 100vw, min(1500px, 100vw)" alt="Versão vertical"></div><figcaption><span>04</span>Versão vertical</figcaption></figure>
+<figure class="shot" data-r><div class="frame"><img loading="lazy" decoding="async" src="hd/p12-m.jpg" srcset="hd/p12-m.jpg 2756w, hd/p12.jpg 5512w" sizes="(max-width:700px) 100vw, min(1500px, 100vw)" alt="Vertical sobre azul escuro"></div><figcaption><span>05</span>Vertical sobre azul escuro</figcaption></figure>
+<figure class="shot" data-r><div class="frame"><img loading="lazy" decoding="async" src="hd/p13-m.jpg" srcset="hd/p13-m.jpg 2756w, hd/p13.jpg 5512w" sizes="(max-width:700px) 100vw, min(1500px, 100vw)" alt="Vertical sobre cyan"></div><figcaption><span>06</span>Vertical sobre cyan</figcaption></figure>
+<figure class="shot" data-r><div class="frame"><img loading="lazy" decoding="async" src="hd/p14-m.jpg" srcset="hd/p14-m.jpg 2756w, hd/p14.jpg 5512w" sizes="(max-width:700px) 100vw, min(1500px, 100vw)" alt="Símbolo"></div><figcaption><span>07</span>Símbolo</figcaption></figure>
+<figure class="shot" data-r><div class="frame"><img loading="lazy" decoding="async" src="hd/p15-m.jpg" srcset="hd/p15-m.jpg 2756w, hd/p15.jpg 5512w" sizes="(max-width:700px) 100vw, min(1500px, 100vw)" alt="Símbolo sobre azul escuro"></div><figcaption><span>08</span>Símbolo sobre azul escuro</figcaption></figure>
+<figure class="shot" data-r><div class="frame"><img loading="lazy" decoding="async" src="hd/p16-m.jpg" srcset="hd/p16-m.jpg 2756w, hd/p16.jpg 5512w" sizes="(max-width:700px) 100vw, min(1500px, 100vw)" alt="Símbolo negativo"></div><figcaption><span>09</span>Símbolo negativo</figcaption></figure>
+<figure class="shot" data-r><div class="frame"><img loading="lazy" decoding="async" src="hd/p17-m.jpg" srcset="hd/p17-m.jpg 2756w, hd/p17.jpg 5512w" sizes="(max-width:700px) 100vw, min(1500px, 100vw)" alt="As letras P e d"></div><figcaption><span>10</span>As letras P e d</figcaption></figure>
+<figure class="shot" data-r><div class="frame"><img loading="lazy" decoding="async" src="hd/p18-m.jpg" srcset="hd/p18-m.jpg 2756w, hd/p18.jpg 5512w" sizes="(max-width:700px) 100vw, min(1500px, 100vw)" alt="Malha de construção"></div><figcaption><span>11</span>Malha de construção</figcaption></figure>
+<figure class="shot" data-r><div class="frame"><img loading="lazy" decoding="async" src="hd/p19-m.jpg" srcset="hd/p19-m.jpg 2756w, hd/p19.jpg 5512w" sizes="(max-width:700px) 100vw, min(1500px, 100vw)" alt="Tipografia"></div><figcaption><span>12</span>Tipografia</figcaption></figure>
+<figure class="shot" data-r><div class="frame"><img loading="lazy" decoding="async" src="hd/p20-m.jpg" srcset="hd/p20-m.jpg 2756w, hd/p20.jpg 5512w" sizes="(max-width:700px) 100vw, min(1500px, 100vw)" alt="Pattern"></div><figcaption><span>13</span>Pattern</figcaption></figure>
+<figure class="shot" data-r><div class="frame"><img loading="lazy" decoding="async" src="hd/p21-m.jpg" srcset="hd/p21-m.jpg 2756w, hd/p21.jpg 5512w" sizes="(max-width:700px) 100vw, min(1500px, 100vw)" alt="Paleta de cores"></div><figcaption><span>14</span>Paleta de cores</figcaption></figure>
+
+</section>
+
+<section class="shots" id="aplicacoes">
+  <div class="wrap"><div class="cap" data-r>Aplicações</div><h2 class="serif" data-r>A marca no mundo real.</h2></div>
+<figure class="shot" data-r><div class="frame"><img loading="lazy" decoding="async" src="hd/p22-m.jpg" srcset="hd/p22-m.jpg 2756w, hd/p22.jpg 5512w" sizes="(max-width:700px) 100vw, min(1500px, 100vw)" alt="Site"></div><figcaption><span>01</span>Site</figcaption></figure>
+<figure class="shot" data-r><div class="frame"><img loading="lazy" decoding="async" src="hd/p23-m.jpg" srcset="hd/p23-m.jpg 2756w, hd/p23.jpg 5512w" sizes="(max-width:700px) 100vw, min(1500px, 100vw)" alt="Site no celular"></div><figcaption><span>02</span>Site no celular</figcaption></figure>
+<figure class="shot" data-r><div class="frame"><img loading="lazy" decoding="async" src="hd/p24-m.jpg" srcset="hd/p24-m.jpg 2756w, hd/p24.jpg 5512w" sizes="(max-width:700px) 100vw, min(1500px, 100vw)" alt="Ícone do aplicativo"></div><figcaption><span>03</span>Ícone do aplicativo</figcaption></figure>
+<figure class="shot" data-r><div class="frame"><img loading="lazy" decoding="async" src="hd/p25-m.jpg" srcset="hd/p25-m.jpg 2756w, hd/p25.jpg 5512w" sizes="(max-width:700px) 100vw, min(1500px, 100vw)" alt="Fachada"></div><figcaption><span>04</span>Fachada</figcaption></figure>
+
+</section>
+
+<section class="end" id="fim">
+  <div class="top"><div class="cap">Obrigado</div><img class="ilogo" src="logo-ivancco.png" alt="Ivancco Design"></div>
+  <h2 class="serif" data-r>Aguardo seu feedback para dar continuidade à criação do restante da identidade visual.</h2>
+  <div class="row"><span>Ivancco Design</span><span>49 98812 7373</span><a href="https://www.ivancco.com.br" target="_blank" rel="noopener">www.ivancco.com.br</a></div>
+</section>
+
+<audio id="aud" src="trilha.mp3" loop preload="auto"></audio>
+<script>
+(function(){
+var $=function(s,c){return (c||document).querySelector(s)},$$=function(s,c){return [].slice.call((c||document).querySelectorAll(s))};
+var aud=$('#aud'),snd=$('#snd'),gate=$('#gate'),want=false,fadeT;
+function fadeTo(v,ms){clearInterval(fadeT);var s=aud.volume,t0=Date.now();fadeT=setInterval(function(){var k=Math.min(1,(Date.now()-t0)/ms);aud.volume=Math.max(0,Math.min(1,s+(v-s)*k));if(k>=1){clearInterval(fadeT);if(v===0)aud.pause()}},40)}
+function play(){aud.volume=0;var p=aud.play();if(p&&p.catch)p.catch(function(){});fadeTo(.55,3000);snd.classList.remove('mute')}
+function mute(){fadeTo(0,700);snd.classList.add('mute')}
+function openGate(withSound){document.body.classList.remove('lock');gate.classList.add('out');snd.classList.add('on');if(withSound){want=true;play()}else{snd.classList.add('mute')}}
+$('#start').addEventListener('click',function(){openGate(true);setTimeout(function(){$('#abertura').scrollIntoView({behavior:'auto'})},0)});
+$('#skip').addEventListener('click',function(e){e.preventDefault();openGate(true);setTimeout(function(){$('#conceito').scrollIntoView({behavior:'auto'})},0)});
+snd.addEventListener('click',function(){if(snd.classList.contains('mute')){want=true;play()}else{want=false;mute()}});
+document.addEventListener('visibilitychange',function(){if(document.hidden){aud.pause()}else if(!snd.classList.contains('mute')&&gate.classList.contains('out')){aud.play().catch(function(){})}});
+var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}})},{threshold:.15,rootMargin:'0px 0px -6% 0px'});
+$$('[data-r]').forEach(function(el){io.observe(el)});
+var bar=$('#bar'),build=$('#conceito'),sym=$('.build-sym'),steps=$$(".steps>div"),dots=$$('.dots i'),bp=$('#bp'),bd=$('#bd'),grid=$('.build-sym .grid'),CX=496.046,CY=297.84;
+$$('.build-sym .gl').forEach(function(l){var x1=+l.getAttribute('x1'),y1=+l.getAttribute('y1'),x2=+l.getAttribute('x2'),y2=+l.getAttribute('y2');l.style.setProperty('--len',Math.hypot(x2-x1,y2-y1).toFixed(1))});
+function cl(v){return v<0?0:v>1?1:v}
+function ease(t){return 1-Math.pow(1-t,3)}
+function tick(){
+ var h=document.documentElement,sc=h.scrollTop||document.body.scrollTop,max=h.scrollHeight-innerHeight,vh=innerHeight;
+ bar.style.width=(max>0?sc/max*100:0)+'%';
+ var r=build.getBoundingClientRect(),tot=r.height-vh,p=cl(-r.top/tot);
+ sym.style.setProperty('--g',cl(p/.2));
+ sym.style.setProperty('--c',cl((p-.08)/.2));
+ var n=ease(cl((p-.28)/.15));
+ bp.style.opacity=n;bp.setAttribute('transform','translate('+((1-n)*-18).toFixed(2)+' 0)');
+ var l=ease(cl((p-.52)/.22));
+ bd.style.opacity=cl(l*3);bd.setAttribute('transform','rotate('+((1-l)*-180).toFixed(2)+' '+CX+' '+CY+')');
+ grid.style.opacity=1-cl((p-.85)/.1)*.85;
+ var si=p<.27?0:p<.5?1:p<.76?2:3;
+ steps.forEach(function(s,i){s.classList.toggle('on',i===si)});dots.forEach(function(d,i){d.classList.toggle('on',i===si)});
+}
+var ticking=false;addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){tick();ticking=false})}},{passive:true});addEventListener('resize',tick);tick();
+var started=false,userMuted=false;
+function begin(){if(started)return;var pr=aud.play();aud.volume=0;if(pr&&pr.then){pr.then(function(){started=true;want=true;fadeTo(.55,3000);snd.classList.remove('mute');['pointerdown','keydown','touchend','click'].forEach(function(e){removeEventListener(e,unlock,true)})}).catch(function(){})}}
+function unlock(){if(!started&&!userMuted)begin()}
+snd.addEventListener('click',function(){userMuted=snd.classList.contains('mute')?true:false});
+['pointerdown','keydown','touchend','click'].forEach(function(e){addEventListener(e,unlock,true)});
+aud.volume=0;var ap=aud.play();if(ap&&ap.then){ap.then(function(){started=true;want=true;fadeTo(.55,4000);snd.classList.add('on')}).catch(function(){})}
+if(location.hash&&location.hash!=='#'){openGate(true)}
+})();
+</script>
+</body>
+</html>
